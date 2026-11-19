@@ -9,7 +9,7 @@ stack:
   - "Tailwind CSS"
   - "Figma"
   - "VS Code"
-featured: true
+featured: false
 artifact:
   src: "/images/projects/holistic-tracker.png"
   alt: "Minimal line-art illustration of a media dashboard surrounded by books, headphones, and a plant."
