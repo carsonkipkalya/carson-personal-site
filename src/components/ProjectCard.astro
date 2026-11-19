@@ -98,12 +98,57 @@ const titleId = `${id}-details-title`;
           <p>{stack.join(", ")}</p>
         </div>
       )}
+      
       {(links?.live || links?.github) && (
         <ul class="project-links" aria-label="Project links">
-          {links.live && <li><a href={links.live}>Live site</a></li>}
-          {links.github && <li><a href={links.github}>GitHub repository</a></li>}
+          {links.live && (
+            <li>
+              <a class="project-link project-link--primary" href={links.live}>
+                <span>Live site</span>
+                <svg
+                  class="project-link__arrow"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </a>
+            </li>
+          )}
+
+          {links.github && (
+            <li>
+              <a class="project-link project-link--secondary" href={links.github}>
+                <span>GitHub repository</span>
+                <svg
+                  class="project-link__arrow"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </a>
+            </li>
+          )}
         </ul>
       )}
+
     </div>
   </dialog>
 </article>
@@ -222,11 +267,69 @@ const titleId = `${id}-details-title`;
     list-style: none;
   }
 
-  .project-links {
-    gap: var(--space-lg);
-    color: var(--color-muted);
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 4px;
     font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      background-color 200ms ease,
+      color 200ms ease,
+      border-color 200ms ease;
   }
+
+.project-link__arrow {
+  flex-shrink: 0;
+  transform: rotate(45deg);
+  transition: transform 200ms ease;
+}
+
+  .project-link:hover .project-link__arrow,
+  .project-link:focus-visible .project-link__arrow {
+    transform: rotate(0deg);
+  }
+
+  .project-link--primary {
+    background-color: var(--color-accent);
+    color: var(--color-text);
+  }
+
+  .project-link--primary:hover {
+    background-color: #e45011;
+  }
+
+  .project-link--secondary {
+    background-color: transparent;
+    border-color: var(--color-muted);
+    color: var(--color-text);
+  }
+
+  .project-link--secondary:hover {
+    background-color: var(--color-muted);
+    border-color: var(--color-muted);
+    color: var(--color-background);
+  }
+
+
+  .project-link:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-link,
+    .project-link__arrow {
+      transition: none;
+    }
+  }
+
 
   .tags span {
   display: inline-block;
