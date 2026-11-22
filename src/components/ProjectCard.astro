@@ -77,34 +77,11 @@ const titleId = `${id}-details-title`;
 </button>
   <div class="project-detail-content">
       <h3 id={titleId}>{title}</h3>
-      <div class="project-detail-section">
-        <h4>Detailed description</h4>
-        <p>{description}</p>
-      </div>
-      <div class="project-detail-section">
-        <h4>Problem explored</h4>
-        <p>{problem}</p>
-      </div>
-      <div class="project-detail-section">
-        <h4>Solution</h4>
-        <p>{approach}</p>
-      </div>
-      <div class="project-detail-section">
-        <h4>Lesson learned</h4>
-        <p>{outcome}</p>
-      </div>
-      {stack && stack.length > 0 && (
-        <div class="project-detail-section">
-          <h4>Full stack</h4>
-          <p>{stack.join(", ")}</p>
-        </div>
-      )}
-      
       {(links?.live || links?.github) && (
         <ul class="project-links" aria-label="Project links">
           {links.live && (
             <li>
-              <a class="project-link project-link--primary" href={links.live}>
+              <a class="project-link project-link--primary" href={links.live} target="_blank" rel="noopener noreferrer">
                 <span>Live site</span>
                 <svg
                   class="project-link__arrow"
@@ -148,6 +125,30 @@ const titleId = `${id}-details-title`;
             </li>
           )}
         </ul>
+      )}
+      <div class="project-detail-section">
+        <h4>Detailed description</h4>
+        <p>{description}</p>
+      </div>
+      <div class="project-detail-section">
+        <h4>Problem explored</h4>
+        <p>{problem}</p>
+      </div>
+      <div class="project-detail-section">
+        <h4>Solution</h4>
+        <p>{approach}</p>
+      </div>
+      <div class="project-detail-section">
+        <h4>Lesson learned</h4>
+        <p>{outcome}</p>
+      </div>
+      {stack && stack.length > 0 && (
+        <div class="project-detail-section">
+          <h4>Full stack</h4>
+          <ul>
+            {stack.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
       )}
 
     </div>
@@ -204,7 +205,7 @@ const titleId = `${id}-details-title`;
 
 
   .project-card-artifact {
-  aspect-ratio: 2.5 / 1;
+  aspect-ratio: 2/ 1;
   overflow: hidden;
 }
 
@@ -450,4 +451,13 @@ const titleId = `${id}-details-title`;
       transition: none;
     }
   }
+
+.project-detail-section ul {
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.project-detail-section li {
+  margin-bottom: var(--space-xs);
+}
 </style>
