@@ -8,6 +8,7 @@ const projects = defineCollection({
   }),
   schema: z.object({
     title: z.string(),
+    summary: z.string(),
     description: z.string(),
     tags: z.array(z.string()),
     stack: z.array(z.string()).optional(),

@@ -2,6 +2,7 @@
 interface Props {
   id: string;
   title: string;
+  summary:string;
   description: string;
   tags: string[];
   stack?: string[];
@@ -18,7 +19,7 @@ interface Props {
   };
 }
 
-const { id, title, description, tags, stack, artifact, problem, approach, outcome, links } = Astro.props;
+const { id, title, summary, description, tags, stack, artifact, problem, approach, outcome, links } = Astro.props;
 const detailsId = `${id}-details`;
 const titleId = `${id}-details-title`;
 ---
@@ -42,7 +43,7 @@ const titleId = `${id}-details-title`;
     </span>
     <span class="project-card-content">
       <span class="project-title" role="heading" aria-level="3">{title}</span>
-      <span class="project-description">{description}</span>
+      <span class="project-description">{summary}</span>
 
       {tags.length > 0 && (
         <span class="tags" role="list" aria-label="Project tags">
