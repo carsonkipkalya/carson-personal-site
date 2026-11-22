@@ -1,5 +1,6 @@
 ---
 title: "Solen"
+summary: "Solen is a concept for a digital environment built around emotional state."
 description: "A conceptual digital environment for the space between being fine and needing real help. Exploring an idea: how atmosphere and state could shape an experience."
 tags:
   - "Next.js"

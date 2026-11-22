@@ -1,5 +1,6 @@
 ---
 title: "Colkt Landing Page"
+summary: "A landing page introducing a private media library called Colkt Crates."
 description: "A landing page for Colkt Crates - a private personal media library for movies, TV shows and books, organised around custom collections called crates."
 tags:
   - "HTML"
