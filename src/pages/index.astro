@@ -416,15 +416,32 @@ const [github, x, substack] = socials;
   left: 50%;
   top: calc(100% + var(--space-sm));
   width: max-content;
-  max-width: 12rem;
+  max-width: min(12rem, calc(100vw - 2rem));
   transform: translateX(-50%) translateY(-4px);
   color: var(--color-muted);
   font-size: 0.875rem;
   opacity: 0;
   pointer-events: none;
+  overflow-wrap: anywhere;
   transition:
     opacity 160ms ease,
     transform 160ms ease;
+}
+
+@media (max-width: 639px) {
+  .hero-social-label {
+    position: static;
+    transform: none;
+    max-width: none;
+    opacity: 1;
+    pointer-events: auto;
+    margin-top: var(--space-xs);
+  }
+
+  .hero-socials {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
 }
 
 .hero-social-link:hover .hero-social-label,

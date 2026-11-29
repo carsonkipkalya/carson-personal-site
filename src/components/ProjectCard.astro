@@ -28,7 +28,6 @@ const titleId = `${id}-details-title`;
   <button
     class="project-card-toggle"
     type="button"
-    aria-label={`Open project details for ${title}`}
     aria-haspopup="dialog"
     aria-expanded="false"
     aria-controls={detailsId}
@@ -42,7 +41,7 @@ const titleId = `${id}-details-title`;
       )}
     </span>
     <span class="project-card-content">
-      <span class="project-title" role="heading" aria-level="3">{title}</span>
+      <span class="project-title">{title}</span>
       <span class="project-description">{summary}</span>
 
       {tags.length > 0 && (

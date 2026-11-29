@@ -18,13 +18,12 @@ const titleId = `${id}-writing-title`;
   <button
     class="writing-card-toggle"
     type="button"
-    aria-label={`Open writing: ${title}`}
     aria-haspopup="dialog"
     aria-expanded="false"
     aria-controls={dialogId}
     data-writing-open
   >
-    <span class="writing-card-title" role="heading" aria-level="4">{title}</span>
+    <span class="writing-card-title">{title}</span>
     <span class="writing-card-description">{description}</span>
     <span class="writing-card-type">{contentType}</span>
   </button>
@@ -51,7 +50,7 @@ const titleId = `${id}-writing-title`;
     </button>
     <div class="writing-dialog-content">
       <header class="writing-dialog-header">
-        <h2 id={titleId}>{title}</h2>
+        <h3 id={titleId}>{title}</h3>
         <p class="writing-card-description">{description}</p>
         <span class="writing-card-type">{contentType}</span>
       </header>
