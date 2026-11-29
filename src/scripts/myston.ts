@@ -1,4 +1,4 @@
-const desktop = window.matchMedia("(min-width: 1680px)");
+const desktop = window.matchMedia("(min-width: 1200px)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const myston = document.querySelector<HTMLElement>("[data-myston]");
 const button = myston?.querySelector<HTMLButtonElement>("[data-myston-button]");
@@ -8,7 +8,8 @@ const ripple = myston?.querySelector<HTMLElement>("[data-myston-ripple]");
 const hero = document.querySelector<HTMLElement>("#hero");
 const about = document.querySelector<HTMLElement>("#about");
 
-if (myston && button && eyes && terminal && ripple && hero && about && desktop.matches) {
+if (myston && button && eyes && terminal && ripple) {
+  if (desktop.matches && hero && about) {
   const messages = [
     "hi, i'm myston",
     "em is fine too",
@@ -195,4 +196,46 @@ if (myston && button && eyes && terminal && ripple && hero && about && desktop.m
   window.addEventListener("scroll", wake, { passive: true });
   window.addEventListener("resize", updateRegion);
   updateRegion();
+
+  } else {
+    // Launcher mode (tablet + mobile): small floating robot, tap to show a message.
+    myston.hidden = false;
+    const messages = [
+      "hi, i'm myston.",
+      "em is fine too.",
+      "i'm carson's pet robot.",
+      "i mostly watch this place.",
+      "don't worry. i'm friendly.",
+    ];
+    terminal.setAttribute("aria-live", "polite");
+    let index = 0;
+    let open = false;
+
+    button.addEventListener("click", () => {
+      if (!open) {
+        terminal.textContent = messages[index % messages.length];
+        index++;
+        myston.classList.add("is-open");
+        open = true;
+      } else {
+        myston.classList.remove("is-open");
+        open = false;
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (open && !myston.contains(event.target as Node)) {
+        myston.classList.remove("is-open");
+        open = false;
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && open) {
+        myston.classList.remove("is-open");
+        open = false;
+        button.focus();
+      }
+    });
+  }
 }
