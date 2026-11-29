@@ -2,8 +2,9 @@
   /* Colors */
   --color-background: #162521;
   --color-text: #e5f4e3;
-  --color-muted: #678d58;
+  --color-muted: #74a063;
   --color-accent: #b7410e;
+  --color-accent-hover: #9a3609;
 
   /* Typography */
   --font-heading: "Fraunces", serif;
@@ -36,6 +37,7 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
@@ -124,7 +126,7 @@ section {
 /* Accessibility */
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-text);
   outline-offset: 4px;
 }
 
