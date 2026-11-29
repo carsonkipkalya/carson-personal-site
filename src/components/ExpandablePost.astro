@@ -26,6 +26,7 @@ const titleId = `${id}-writing-title`;
     <span class="writing-card-title">{title}</span>
     <span class="writing-card-description">{description}</span>
     <span class="writing-card-type">{contentType}</span>
+    <span class="writing-open" aria-hidden="true">Read piece</span>
   </button>
 
   <dialog
@@ -34,17 +35,8 @@ const titleId = `${id}-writing-title`;
     aria-labelledby={titleId}
     data-writing-dialog
   >
-  <button
-      class="writing-close"
-      type="button"
-      aria-label={`Close writing: ${title}`}
-      data-writing-close
-    >
-      <svg
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-        focusable="false"
-      >
+    <button class="writing-close" type="button" aria-label={`Close writing: ${title}`} data-writing-close>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <path d="M6 6l12 12M18 6L6 18" />
       </svg>
     </button>
@@ -62,15 +54,14 @@ const titleId = `${id}-writing-title`;
           {publishedOn && (
             <p>
               Originally published on{" "}
-              {externalUrl ? <a href={externalUrl}>{publishedOn}</a> : publishedOn}
+              {externalUrl ? <a class="inline-link" href={externalUrl}>{publishedOn}</a> : publishedOn}
             </p>
           )}
           {publishedDate && <time datetime={publishedDate}>{publishedDate}</time>}
-          {externalUrl && !publishedOn && <a href={externalUrl}>Read original →</a>}
+          {externalUrl && !publishedOn && <a class="inline-link" href={externalUrl}>Read original</a>}
         </div>
       )}
     </div>
-    
   </dialog>
 </article>
 
@@ -88,35 +79,14 @@ const titleId = `${id}-writing-title`;
 
 <style>
   .writing-card {
-    border: 1px solid color-mix(in srgb, var(--color-muted) 38%, var(--color-background));
-    border-radius: 0.75rem;
-    background: color-mix(in srgb, var(--color-text) 4%, var(--color-background));
-    box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 16%);
-    transition:
-      transform 180ms ease,
-      border-color 180ms ease,
-      box-shadow 180ms ease;
-    width: 100%;
-    max-width: 20rem;
-    justify-self: center;
-  }
-
-  @media (min-width: 640px) {
-  .writing-card {
-    justify-self: start;
-  }
-}
-
-  .writing-card:hover {
-    border-color: var(--color-muted);
-    box-shadow: 0 0 16px rgb(229 244 227 / 15%);
+    border-top: 1px solid var(--color-rule);
   }
 
   .writing-card-toggle {
     display: grid;
+    gap: var(--space-sm);
     width: 100%;
-    gap: var(--space-xs);
-    padding: var(--space-md);
+    padding: var(--space-lg) 0;
     border: 0;
     background: transparent;
     color: inherit;
@@ -125,59 +95,61 @@ const titleId = `${id}-writing-title`;
     cursor: pointer;
   }
 
+  .writing-card-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2.125rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .writing-card-description {
+    color: var(--color-muted);
+  }
+
+  .writing-card-type {
+    display: inline-flex;
+    width: fit-content;
+    padding: 0.15rem 0.4rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 0.25rem;
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+  }
+
+  .writing-open {
+    justify-self: start;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+
   .writing-card-toggle:focus-visible,
   .writing-close:focus-visible {
     outline: 2px solid var(--color-text);
     outline-offset: 4px;
   }
 
-  .writing-card-title,
-  .writing-dialog h2 {
-    font-family: var(--font-heading);
-    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
-    font-weight: 500;
-    line-height: 1.1;
+  .writing-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(40rem, calc(100vw - var(--space-xl)));
+    height: min(70svh, 40rem);
+    max-height: calc(100svh - var(--space-xl));
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--color-muted) 55%, var(--color-background));
+    border-radius: 0.75rem;
+    background: var(--color-background);
+    color: var(--color-text);
+    box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 45%);
+    transform-origin: center;
   }
-
-  .writing-card-description {
-    max-width: 60ch;
-    margin: 0;
-    color: var(--color-muted);
-  }
-
-  .writing-card-type {
-  display: inline-flex;
-  width: fit-content;
-  color: var(--color-muted);
-  font-size: 0.875rem;
-  border: 1px solid var(--color-muted);
-  border-radius: 0.25rem;
-  padding: 0.2rem 0.45rem;
-}
-
-.writing-dialog {
-  position: fixed;
-  inset: 0;
-  width: min(40rem, calc(100vw - var(--space-xl)));
-  height: min(70svh, 40rem);
-  max-height: calc(100svh - var(--space-xl));
-  margin: auto;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--color-muted) 55%, var(--color-background));
-  border-radius: 0.75rem;
-  background: var(--color-background);
-  color: var(--color-text);
-  box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 45%);
-  transform-origin: center;
-}
 
   .writing-dialog::backdrop {
     background-color: rgb(0 0 0 / 68%);
     backdrop-filter: blur(5px);
-    transition:
-      background-color 280ms ease,
-      backdrop-filter 280ms ease;
+    transition: background-color 280ms ease, backdrop-filter 280ms ease;
   }
 
   @starting-style {
@@ -207,14 +179,10 @@ const titleId = `${id}-writing-title`;
     gap: var(--space-sm);
   }
 
-  .writing-dialog-header h2 {
-    margin: 0;
-  }
-
   .writing-body {
     display: grid;
     gap: var(--space-md);
-    max-width: 70ch;
+    max-width: 60ch;
   }
 
   .writing-publication {
@@ -227,10 +195,6 @@ const titleId = `${id}-writing-title`;
 
   .writing-publication p {
     margin: 0;
-  }
-
-  .writing-publication a {
-    color: var(--color-accent);
   }
 
   .writing-close {
@@ -246,14 +210,8 @@ const titleId = `${id}-writing-title`;
     border: 1px solid color-mix(in srgb, var(--color-muted) 45%, var(--color-background));
     border-radius: 0.5rem;
     background: var(--color-background);
-    color: var(--color-accent);
+    color: var(--color-text);
     cursor: pointer;
-    transition: transform 180ms ease, border-color 180ms ease;
-  }
-
-  .writing-close:hover {
-    transform: scale(1.08);
-    border-color: var(--color-muted);
   }
 
   .writing-close svg {
@@ -266,15 +224,6 @@ const titleId = `${id}-writing-title`;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .writing-card,
-    .writing-close {
-      transition: none;
-    }
-
-    .writing-close:hover {
-      transform: none;
-    }
-
     .writing-dialog::backdrop {
       transition: none;
     }

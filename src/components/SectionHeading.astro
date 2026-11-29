@@ -7,25 +7,21 @@ interface Props {
 const { label, title } = Astro.props;
 ---
 
-<div class="section-heading">
-  <p class="section-label">{label}</p>
+<header class="section-heading">
+  <p class="eyebrow">{label}</p>
   <h2>{title}</h2>
-</div>
+</header>
 
 <style>
   .section-heading {
     display: grid;
-    gap: var(--space-xs);
-  }
-
-  .section-label {
-    margin: 0;
-    color: var(--color-muted);
-    font-size: 0.875rem;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-2xl);
   }
 
   h2 {
-    font-size: clamp(1.75rem, 3vw, 2.8rem);
-    font-weight: 600;
+    font-size: clamp(1.875rem, 3.6vw, 3rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
   }
 </style>
