@@ -14,19 +14,24 @@ const dialogId = `${id}-writing-dialog`;
 const titleId = `${id}-writing-title`;
 ---
 
-<article class="writing-card">
+<article class="writing-entry">
   <button
-    class="writing-card-toggle"
+    class="writing-toggle"
     type="button"
     aria-haspopup="dialog"
     aria-expanded="false"
     aria-controls={dialogId}
     data-writing-open
   >
-    <span class="writing-card-title">{title}</span>
-    <span class="writing-card-description">{description}</span>
-    <span class="writing-card-type">{contentType}</span>
-    <span class="writing-open" aria-hidden="true">Read piece</span>
+    <span class="writing-type micro">{contentType}</span>
+    <span class="writing-title">{title}</span>
+    <span class="writing-description">{description}</span>
+    <span class="writing-cta">
+      <span>Read piece</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <path d="M3 13 13 3M5 3h8v8" />
+      </svg>
+    </span>
   </button>
 
   <dialog
@@ -40,15 +45,18 @@ const titleId = `${id}-writing-title`;
         <path d="M6 6l12 12M18 6L6 18" />
       </svg>
     </button>
+
     <div class="writing-dialog-content">
       <header class="writing-dialog-header">
+        <p class="micro"><span class="index">Read</span> / {contentType}</p>
         <h3 id={titleId}>{title}</h3>
-        <p class="writing-card-description">{description}</p>
-        <span class="writing-card-type">{contentType}</span>
+        <p class="writing-dialog-description">{description}</p>
       </header>
+
       <div class="writing-body">
         <slot />
       </div>
+
       {(publishedOn || publishedDate || externalUrl) && (
         <div class="writing-publication">
           {publishedOn && (
@@ -69,7 +77,7 @@ const titleId = `${id}-writing-title`;
   import { bindExpandableDialogs } from "../scripts/bind-expandable-dialog";
 
   bindExpandableDialogs({
-    cardSelector: ".writing-card",
+    cardSelector: ".writing-entry",
     openSelector: "[data-writing-open]",
     dialogSelector: "[data-writing-dialog]",
     closeSelector: "[data-writing-close]",
@@ -78,77 +86,128 @@ const titleId = `${id}-writing-title`;
 </script>
 
 <style>
-  .writing-card {
+  .writing-entry {
     border-top: 1px solid var(--color-rule);
+    border-bottom: 1px solid var(--color-rule);
   }
 
-  .writing-card-toggle {
+  .writing-toggle {
     display: grid;
-    gap: var(--space-sm);
+    gap: 0.9rem;
     width: 100%;
-    padding: var(--space-lg) 0;
+    padding-block: clamp(2rem, 4vw, 3rem);
     border: 0;
     background: transparent;
     color: inherit;
     font: inherit;
     text-align: left;
-    cursor: pointer;
   }
 
-  .writing-card-title {
-    font-family: var(--font-heading);
-    font-size: clamp(1.5rem, 3vw, 2.125rem);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+  .writing-type {
+    color: var(--color-accent);
   }
 
-  .writing-card-description {
+  .writing-title {
+    max-width: 14ch;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 5.4vw, 4.8rem);
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  .writing-description {
+    max-width: 42ch;
     color: var(--color-muted);
+    font-size: clamp(0.9875rem, 0.25vw + 0.93rem, 1.0625rem);
+    line-height: 1.55;
   }
 
-  .writing-card-type {
+  .writing-cta {
     display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     width: fit-content;
-    padding: 0.15rem 0.4rem;
-    border: 1px solid var(--color-rule);
-    border-radius: 0.25rem;
-    color: var(--color-muted);
-    font-size: 0.8125rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 180ms ease;
   }
 
-  .writing-open {
-    justify-self: start;
-    color: var(--color-muted);
-    font-size: 0.875rem;
+  .writing-cta svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+    stroke-width: 1.5;
+    transition: transform 200ms var(--ease-out);
   }
 
-  .writing-card-toggle:focus-visible,
-  .writing-close:focus-visible {
-    outline: 2px solid var(--color-text);
-    outline-offset: 4px;
+  .writing-toggle:hover .writing-cta,
+  .writing-toggle:focus-visible .writing-cta {
+    color: var(--color-accent);
   }
 
+  .writing-toggle:hover .writing-cta svg,
+  .writing-toggle:focus-visible .writing-cta svg {
+    transform: translate(3px, -3px);
+  }
+
+  @media (min-width: 760px) {
+    .writing-toggle {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) auto;
+      grid-template-areas:
+        "type description cta"
+        "title description cta";
+      align-items: end;
+      column-gap: var(--col-gap);
+      row-gap: 1rem;
+    }
+
+    .writing-type {
+      grid-area: type;
+    }
+
+    .writing-title {
+      grid-area: title;
+    }
+
+    .writing-description {
+      grid-area: description;
+      justify-self: start;
+      padding-bottom: 0.15rem;
+    }
+
+    .writing-cta {
+      grid-area: cta;
+      justify-self: end;
+      padding-bottom: 0.25rem;
+    }
+  }
+
+  /* Dialog: a page pulled out of the paper band. */
   .writing-dialog {
     position: fixed;
     inset: 0;
-    width: min(40rem, calc(100vw - var(--space-xl)));
-    height: min(70svh, 40rem);
-    max-height: calc(100svh - var(--space-xl));
+    width: min(44rem, calc(100vw - 1.5rem));
+    height: min(84svh, 50rem);
+    max-height: calc(100svh - 1.5rem);
     margin: auto;
     padding: 0;
     overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--color-muted) 55%, var(--color-background));
-    border-radius: 0.75rem;
-    background: var(--color-background);
-    color: var(--color-text);
+    border: 1px solid color-mix(in srgb, var(--ink-on-paper) 24%, transparent);
+    background: var(--paper);
+    color: var(--ink-on-paper);
     box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 45%);
     transform-origin: center;
   }
 
   .writing-dialog::backdrop {
-    background-color: rgb(0 0 0 / 68%);
-    backdrop-filter: blur(5px);
+    background-color: rgb(8 9 7 / 78%);
+    backdrop-filter: blur(6px);
     transition: background-color 280ms ease, backdrop-filter 280ms ease;
   }
 
@@ -167,30 +226,56 @@ const titleId = `${id}-writing-title`;
   .writing-dialog-content {
     display: grid;
     align-content: start;
-    gap: var(--space-xl);
+    gap: clamp(1.75rem, 3vw, 2.25rem);
     height: 100%;
-    padding: var(--space-2xl) clamp(var(--space-lg), 5vw, var(--space-2xl));
+    padding: clamp(3.5rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 3rem) clamp(2rem, 4vw, 3rem);
     overflow-y: auto;
     overscroll-behavior: contain;
+    scrollbar-color: var(--color-rule) transparent;
+    scrollbar-width: thin;
   }
 
   .writing-dialog-header {
     display: grid;
-    gap: var(--space-sm);
+    gap: 0.9rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .writing-dialog-header h3 {
+    max-width: 16ch;
+    font-size: clamp(2.5rem, 5.5vw, 4rem);
+  }
+
+  .writing-dialog-description {
+    max-width: 46ch;
+    color: var(--color-muted);
   }
 
   .writing-body {
     display: grid;
-    gap: var(--space-md);
-    max-width: 60ch;
+    gap: 1.15rem;
+    max-width: 54ch;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 0.9vw + 1rem, 1.65rem);
+    line-height: 1.55;
+  }
+
+  .writing-body :global(p) {
+    font-size: inherit;
+    line-height: inherit;
   }
 
   .writing-publication {
     display: grid;
     justify-items: start;
-    gap: var(--space-xs);
-    margin-top: var(--space-xl);
+    gap: 0.35rem;
+    margin-top: 1rem;
     color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   .writing-publication p {
@@ -199,31 +284,39 @@ const titleId = `${id}-writing-title`;
 
   .writing-close {
     position: absolute;
-    top: var(--space-sm);
-    right: var(--space-sm);
     z-index: 2;
+    top: 0.9rem;
+    right: 0.9rem;
     display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
+    width: 2.75rem;
+    height: 2.75rem;
     padding: 0;
-    border: 1px solid color-mix(in srgb, var(--color-muted) 45%, var(--color-background));
-    border-radius: 0.5rem;
-    background: var(--color-background);
-    color: var(--color-text);
-    cursor: pointer;
+    place-items: center;
+    border: 1px solid var(--color-rule);
+    background: var(--paper);
+    color: var(--ink-on-paper);
+  }
+
+  .writing-close:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
   }
 
   .writing-close svg {
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1.15rem;
+    height: 1.15rem;
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.75;
-    stroke-linecap: round;
+    stroke-linecap: square;
+    stroke-width: 1.5;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .writing-cta,
+    .writing-cta svg {
+      transition: none;
+    }
+
     .writing-dialog::backdrop {
       transition: none;
     }

@@ -16,6 +16,8 @@ const projects = defineCollection({
     artifact: z.object({
       src: z.string(),
       alt: z.string(),
+      width: z.number().int().positive().optional(),
+      height: z.number().int().positive().optional(),
     }).optional(),
     problem: z.string(),
     approach: z.string(),

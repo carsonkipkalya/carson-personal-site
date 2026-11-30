@@ -1,17 +1,102 @@
 <footer class="site-footer">
-  <div class="container">
-    <small>© {new Date().getFullYear()} Carson Kipkalya</small>
+  <div class="shell footer-grid">
+    <div class="footer-brand">
+      <p class="footer-name">Carson Kipkalya</p>
+      <p class="footer-note">Software, websites, and small experiments.</p>
+    </div>
+
+    <div class="footer-col">
+      <p class="micro">Colophon</p>
+      <p>Set in Instrument Serif, Instrument Sans, and IBM Plex Mono. Built with Astro.</p>
+    </div>
+
+    <div class="footer-col footer-col--end">
+      <p class="micro">Index</p>
+      <a class="footer-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      <p class="footer-copy">© {new Date().getFullYear()} Carson Kipkalya</p>
+    </div>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--color-muted);
-    padding: var(--space-xl) 0;
-    text-align: center;
+    border-top: 1px solid var(--color-rule);
+    padding-block: clamp(2.5rem, 5vw, 4rem) 6rem;
   }
 
-  small {
+  .footer-grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .footer-brand {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+  }
+
+  .footer-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    letter-spacing: -0.025em;
+    line-height: 1;
+  }
+
+  .footer-note {
     color: var(--color-muted);
+    font-size: 0.9375rem;
+  }
+
+  .footer-col {
+    display: grid;
+    align-content: start;
+    gap: 0.65rem;
+  }
+
+  .footer-col p:not(.micro) {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .footer-top {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .footer-top:hover {
+    color: var(--color-accent);
+  }
+
+  .footer-copy {
+    margin-top: 0.25rem;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+  }
+
+  @media (min-width: 760px) {
+    .footer-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+      gap: var(--col-gap);
+    }
+
+    .footer-col--end {
+      justify-items: end;
+      text-align: right;
+    }
+
+    .site-footer {
+      padding-bottom: clamp(3rem, 5vw, 4.5rem);
+    }
   }
 </style>

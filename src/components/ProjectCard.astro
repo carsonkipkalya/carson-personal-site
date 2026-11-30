@@ -1,5 +1,6 @@
 ---
 interface Props {
+  index: number;
   id: string;
   title: string;
   summary: string;
@@ -9,6 +10,8 @@ interface Props {
   artifact?: {
     src: string;
     alt: string;
+    width?: number;
+    height?: number;
   };
   problem: string;
   approach: string;
@@ -19,37 +22,62 @@ interface Props {
   };
 }
 
-const { id, title, summary, description, tags, stack, artifact, problem, approach, outcome, links } = Astro.props;
+const { index, id, title, summary, description, tags, stack, artifact, problem, approach, outcome, links } = Astro.props;
 const detailsId = `${id}-details`;
 const titleId = `${id}-details-title`;
+const plateNumber = String(index).padStart(2, "0");
+const kind = title.toLowerCase().includes("landing page") ? "Landing page" : "Concept";
 ---
 
-<article class="project-card">
+<article class="plate">
   <button
-    class="project-card-toggle"
+    class="plate-open"
     type="button"
     aria-haspopup="dialog"
     aria-expanded="false"
     aria-controls={detailsId}
     data-project-open
   >
-    <span class="project-thumb">
-      {artifact ? (
-        <img src={artifact.src} alt={artifact.alt} loading="lazy" decoding="async" />
-      ) : (
-        <span class="artifact-placeholder">No image</span>
-      )}
-    </span>
-    <span class="project-card-content">
-      <span class="project-title">{title}</span>
-      <span class="project-description">{summary}</span>
+    <span class="plate-meta">
+      <span class="plate-kicker micro">
+        <span class="plate-index">Fig. {plateNumber}</span>
+        <span>{kind}</span>
+      </span>
+      <span class="plate-title">{title}</span>
+      <span class="plate-summary">{summary}</span>
       {tags.length > 0 && (
-        <span class="tags" role="list" aria-label="Project tags">
+        <span class="plate-tags" role="list" aria-label="Project tags">
           {tags.map((tag) => <span role="listitem">{tag}</span>)}
         </span>
       )}
+      <span class="plate-cta">
+        <span>Open project</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M3 13 13 3M5 3h8v8" />
+        </svg>
+      </span>
     </span>
-    <span class="project-open" aria-hidden="true">View details</span>
+
+    <span class="plate-artifact">
+      <span class="plate-frame">
+        {artifact ? (
+          <img
+            src={artifact.src}
+            alt={artifact.alt}
+            width={artifact.width}
+            height={artifact.height}
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <span class="artifact-placeholder">No image</span>
+        )}
+      </span>
+      <span class="plate-caption">
+        <span>Fig. {plateNumber}</span>
+        <span>{title}</span>
+      </span>
+    </span>
   </button>
 
   <dialog
@@ -63,26 +91,38 @@ const titleId = `${id}-details-title`;
         <path d="M6 6l12 12M18 6L6 18" />
       </svg>
     </button>
+
     <div class="project-detail-content">
-      <h3 id={titleId}>{title}</h3>
-      {(links?.live || links?.github) && (
-        <ul class="project-links" aria-label="Project links">
-          {links.live && (
-            <li>
-              <a class="project-link project-link--primary" href={links.live} target="_blank" rel="noopener noreferrer">
-                <span>Live site</span>
-              </a>
-            </li>
-          )}
-          {links.github && (
-            <li>
-              <a class="project-link project-link--secondary" href={links.github}>
-                <span>GitHub repository</span>
-              </a>
-            </li>
-          )}
-        </ul>
-      )}
+      <header class="project-dialog-head">
+        <p class="micro"><span class="index">{plateNumber}</span> / {kind}</p>
+        <h3 id={titleId}>{title}</h3>
+        <p class="project-dialog-summary">{summary}</p>
+        {(links?.live || links?.github) && (
+          <ul class="project-links" aria-label="Project links">
+            {links.live && (
+              <li>
+                <a class="project-link project-link--primary" href={links.live} target="_blank" rel="noopener noreferrer">
+                  <span>Live site</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                    <path d="M3 13 13 3M5 3h8v8" />
+                  </svg>
+                </a>
+              </li>
+            )}
+            {links.github && (
+              <li>
+                <a class="project-link project-link--secondary" href={links.github} target="_blank" rel="noopener noreferrer">
+                  <span>GitHub repository</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                    <path d="M3 13 13 3M5 3h8v8" />
+                  </svg>
+                </a>
+              </li>
+            )}
+          </ul>
+        )}
+      </header>
+
       <div class="project-detail-section">
         <h4>Detailed description</h4>
         <p>{description}</p>
@@ -102,7 +142,7 @@ const titleId = `${id}-details-title`;
       {stack && stack.length > 0 && (
         <div class="project-detail-section">
           <h4>Full stack</h4>
-          <ul>
+          <ul class="stack-list">
             {stack.map((item) => <li>{item}</li>)}
           </ul>
         </div>
@@ -115,7 +155,7 @@ const titleId = `${id}-details-title`;
   import { bindExpandableDialogs } from "../scripts/bind-expandable-dialog";
 
   bindExpandableDialogs({
-    cardSelector: ".project-card",
+    cardSelector: ".plate",
     openSelector: "[data-project-open]",
     dialogSelector: "[data-project-dialog]",
     closeSelector: "[data-project-close]",
@@ -124,137 +164,236 @@ const titleId = `${id}-details-title`;
 </script>
 
 <style>
-  .project-card {
+  .plate {
     border-top: 1px solid var(--color-rule);
   }
 
-  .project-card-toggle {
+  .plate:last-child {
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .plate-open {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-md);
     width: 100%;
-    padding: var(--space-lg) 0;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    padding-block: clamp(2rem, 4vw, 3.25rem);
     border: 0;
     background: transparent;
     color: inherit;
     font: inherit;
     text-align: left;
-    cursor: pointer;
   }
 
-  .project-card-toggle:focus-visible,
-  .project-close:focus-visible {
-    outline: 2px solid var(--color-text);
-    outline-offset: 4px;
+  .plate-meta {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    max-width: 42ch;
   }
 
-  .project-thumb {
+  .plate-index {
+    color: var(--color-accent);
+  }
+
+  .plate-kicker {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .plate-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.4vw, 3.2rem);
+    letter-spacing: -0.025em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  .plate-summary {
+    max-width: 40ch;
+    color: var(--color-muted);
+    font-size: clamp(0.9875rem, 0.25vw + 0.93rem, 1.0625rem);
+    line-height: 1.55;
+  }
+
+  .plate-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .plate-tags span:not(:last-child)::after {
+    margin-left: 0.25rem;
+    color: var(--color-accent);
+    content: "/";
+  }
+
+  .plate-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    margin-top: 0.25rem;
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 180ms ease;
+  }
+
+  .plate-cta svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+    stroke-width: 1.5;
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .plate-artifact {
     display: block;
-    aspect-ratio: 16 / 9;
+    align-self: start;
+  }
+
+  .plate-frame {
+    display: block;
     overflow: hidden;
-    border-radius: 4px;
-    background: color-mix(in srgb, var(--color-text) 5%, var(--color-background));
+    border: 1px solid var(--color-rule);
+    background: var(--color-surface);
   }
 
-  .project-thumb img {
+  .plate-frame img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 40%;
-    filter: saturate(0.85);
-    transition: filter 220ms ease, transform 220ms ease;
-  }
-
-  .project-card-toggle:hover .project-thumb img {
-    filter: saturate(1);
-    transform: scale(1.02);
+    height: auto;
+    filter: brightness(1.12);
+    transition: transform 600ms var(--ease-out), filter 220ms ease;
   }
 
   .artifact-placeholder {
     display: grid;
+    min-height: 16rem;
     place-items: center;
-    width: 100%;
-    height: 100%;
     color: var(--color-muted);
-    font-size: 0.875rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
 
-  .project-card-content {
-    display: grid;
-    gap: var(--space-sm);
-    min-width: 0;
-  }
-
-  .project-title {
-    font-family: var(--font-heading);
-    font-size: clamp(1.5rem, 3vw, 2.125rem);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-
-  .project-description {
-    max-width: 55ch;
-    color: var(--color-text);
-  }
-
-  .tags {
+  .plate-caption {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-sm);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .tags span {
-    display: inline-block;
-    padding: 0.15rem 0.4rem;
-    border: 1px solid var(--color-rule);
-    border-radius: 0.25rem;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.55rem;
     color: var(--color-muted);
-    font-size: 0.8125rem;
-    font-weight: 500;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
   }
 
-  .project-open {
-    justify-self: start;
-    color: var(--color-muted);
-    font-size: 0.875rem;
+  .plate-caption span:first-child {
+    flex: 0 0 auto;
+    color: var(--color-accent);
   }
 
-  .project-card-toggle:hover .project-open {
-    color: var(--color-text);
+  .plate-open:hover .plate-cta,
+  .plate-open:focus-visible .plate-cta {
+    color: var(--color-accent);
   }
 
-  @media (min-width: 640px) {
-    .project-card-toggle {
-      grid-template-columns: 10rem 1fr auto;
-      align-items: start;
-      gap: var(--space-xl);
+  .plate-open:hover .plate-cta svg,
+  .plate-open:focus-visible .plate-cta svg {
+    transform: translate(3px, -3px);
+  }
+
+  .plate-open:hover .plate-frame img {
+    filter: brightness(1.18);
+    transform: scale(1.012);
+  }
+
+  .plate-open:focus-visible {
+    outline-offset: 4px;
+  }
+
+  @media (min-width: 760px) {
+    .plate-meta {
+      max-width: none;
+    }
+
+    .plate-kicker {
+      gap: 2rem;
+    }
+
+    .plate-summary {
+      max-width: 46ch;
     }
   }
 
+  @media (min-width: 1024px) {
+    .plate-open {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3vw, 3rem);
+      align-items: start;
+    }
+
+    .plate-meta {
+      grid-column: 1 / span 5;
+    }
+
+    .plate-artifact {
+      grid-column: 7 / span 6;
+    }
+
+    .plate:nth-of-type(2) .plate-meta {
+      grid-column: 8 / span 5;
+    }
+
+    .plate:nth-of-type(2) .plate-artifact {
+      grid-column: 1 / span 6;
+    }
+
+    .plate:nth-of-type(3) .plate-meta {
+      grid-column: 1 / span 4;
+    }
+
+    .plate:nth-of-type(3) .plate-artifact {
+      grid-column: 6 / span 7;
+    }
+  }
+
+  /* Dialog */
   .project-dialog {
     position: fixed;
     inset: 0;
-    width: min(40rem, calc(100vw - var(--space-xl)));
-    height: min(70svh, 40rem);
-    max-height: calc(100svh - var(--space-xl));
+    width: min(48rem, calc(100vw - 1.5rem));
+    height: min(82svh, 52rem);
+    max-height: calc(100svh - 1.5rem);
     margin: auto;
     padding: 0;
     overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--color-muted) 55%, var(--color-background));
-    border-radius: 0.75rem;
-    background: var(--color-background);
+    border: 1px solid var(--color-rule);
+    background: var(--color-surface);
     color: var(--color-text);
-    box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 45%);
+    box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 55%);
     transform-origin: center;
   }
 
   .project-dialog::backdrop {
-    background-color: rgb(0 0 0 / 68%);
-    backdrop-filter: blur(5px);
+    background-color: rgb(8 9 7 / 78%);
+    backdrop-filter: blur(6px);
     transition: background-color 280ms ease, backdrop-filter 280ms ease;
   }
 
@@ -273,107 +412,166 @@ const titleId = `${id}-details-title`;
   .project-detail-content {
     display: grid;
     align-content: start;
-    gap: var(--space-xl);
+    gap: clamp(1.75rem, 3vw, 2.25rem);
     height: 100%;
-    padding: var(--space-2xl) clamp(var(--space-lg), 5vw, var(--space-2xl));
+    padding: clamp(3.5rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem) clamp(2rem, 4vw, 3rem);
     overflow-y: auto;
     overscroll-behavior: contain;
+    scrollbar-color: var(--color-rule) transparent;
+    scrollbar-width: thin;
+  }
+
+  .project-dialog-head {
+    display: grid;
+    gap: 1rem;
+    padding-bottom: clamp(1.5rem, 3vw, 2rem);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .project-dialog-head h3 {
+    max-width: 18ch;
+    font-size: clamp(2.2rem, 4.6vw, 3.5rem);
+  }
+
+  .project-dialog-summary {
+    max-width: 52ch;
+    color: var(--color-muted);
   }
 
   .project-detail-section {
     display: grid;
-    gap: var(--space-xs);
+    gap: 0.6rem;
+    max-width: 62ch;
   }
 
   .project-detail-section h4 {
-    font-family: var(--font-heading);
-    font-size: 1rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
     font-weight: 400;
-    color: var(--color-muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .project-detail-section p {
+    font-size: 1rem;
+    line-height: 1.65;
   }
 
   .project-links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-sm);
-    margin: 0;
+    gap: 0.5rem;
+    margin: 0.25rem 0 0;
     padding: 0;
     list-style: none;
   }
 
   .project-link {
     display: inline-flex;
+    min-height: 2.75rem;
     align-items: center;
-    padding: 0.6rem 0.9rem;
+    gap: 0.5rem;
+    padding: 0.7rem 0.9rem;
     border: 1px solid transparent;
-    border-radius: 4px;
-    font-size: 0.875rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
     font-weight: 500;
+    letter-spacing: 0.08em;
     text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .project-link svg {
+    width: 0.85rem;
+    height: 0.85rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+    stroke-width: 1.5;
   }
 
   .project-link--primary {
+    border-color: var(--color-accent);
     background-color: var(--color-accent);
-    color: var(--color-text);
+    color: var(--color-background);
   }
 
   .project-link--primary:hover {
+    border-color: var(--color-accent-hover);
     background-color: var(--color-accent-hover);
   }
 
   .project-link--secondary {
-    background-color: transparent;
-    border-color: var(--color-muted);
+    border-color: var(--color-rule);
     color: var(--color-text);
   }
 
-  .project-link:focus-visible {
-    outline: 2px solid var(--color-text);
-    outline-offset: 4px;
+  .project-link--secondary:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
   }
 
   .project-close {
     position: absolute;
-    top: var(--space-md);
-    right: var(--space-md);
-    z-index: 1;
+    z-index: 2;
+    top: 0.9rem;
+    right: 0.9rem;
     display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
+    width: 2.75rem;
+    height: 2.75rem;
     padding: 0;
-    border: 1px solid color-mix(in srgb, var(--color-muted) 45%, var(--color-background));
-    border-radius: 0.5rem;
-    background: var(--color-background);
+    place-items: center;
+    border: 1px solid var(--color-rule);
+    background: var(--color-surface);
     color: var(--color-text);
-    cursor: pointer;
+  }
+
+  .project-close:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
   }
 
   .project-close svg {
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1.15rem;
+    height: 1.15rem;
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.75;
-    stroke-linecap: round;
+    stroke-linecap: square;
+    stroke-width: 1.5;
   }
 
-  .project-detail-section ul {
+  .stack-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.7rem;
     margin: 0;
-    padding-left: 1rem;
+    padding: 0;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    list-style: none;
   }
 
-  .project-detail-section li {
-    margin-bottom: var(--space-xs);
+  .stack-list li:not(:last-child)::after {
+    margin-left: 0.7rem;
+    color: var(--color-accent);
+    content: "/";
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .project-thumb img {
+    .plate-frame img,
+    .plate-cta,
+    .plate-cta svg {
       transition: none;
     }
-    .project-card-toggle:hover .project-thumb img {
+
+    .plate-open:hover .plate-frame img {
       transform: none;
     }
+
     .project-dialog::backdrop {
       transition: none;
     }

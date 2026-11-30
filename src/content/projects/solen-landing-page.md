@@ -20,6 +20,8 @@ stack:
 featured: true
 artifact:
   src: "/images/projects/solen-landing-page.webp"
+  width: 1365
+  height: 683
   alt: "Solen's atmospheric 3D landing page hero section, featuring immersive lighting, elements and a reflective water surface."
 problem: "I wanted to introduce Solen before its full product experience was ready. The challenge was communicating an abstract idea through a website. Solen is not a conventional mental health, productivity or meditation application. It is an intentional digital space for people who sometimes need to pause, reflect, explore their thoughts, or simply exist without the pressure to constantly do more. I needed a way to communicate this philosophy without relying entirely on words or conventional marketing."
 approach: "I approached the landing page as an extension of Solen itself rather than a conventional product website. I developed an atmospheric visual direction built around an immersive Three.js environment, using spatial composition, lighting, water, textures and subtle movement to create a sense of place. The page combines cinematic 3D visuals with editorial typography, product storytelling, interface previews and a dedicated download section. I used Next.js, React, TypeScript and React Three Fiber to build the experience, with particular attention to responsive rendering, reduced-motion support, progressive scene loading and performance on lower-powered devices."

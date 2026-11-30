@@ -1,17 +1,24 @@
 <div class="myston" data-myston hidden>
   <div class="myston-character">
+    <span class="myston-antenna" aria-hidden="true"></span>
     <button
       class="myston-body"
       type="button"
       aria-label="Myston, or Em, Carson's pet robot"
+      aria-controls="myston-terminal"
       data-myston-button
     >
-      <span class="myston-eye myston-eye--left" data-myston-eye></span>
-      <span class="myston-eye myston-eye--right" data-myston-eye></span>
+      <span class="myston-cap" aria-hidden="true"></span>
+      <span class="myston-face" aria-hidden="true">
+        <span class="myston-eye myston-eye--left" data-myston-eye></span>
+        <span class="myston-eye myston-eye--right" data-myston-eye></span>
+      </span>
+      <span class="myston-cheek myston-cheek--left" aria-hidden="true"></span>
+      <span class="myston-cheek myston-cheek--right" aria-hidden="true"></span>
     </button>
     <span class="myston-ripple" aria-hidden="true" data-myston-ripple></span>
   </div>
-  <p class="myston-terminal" aria-live="off" data-myston-terminal></p>
+  <p class="myston-terminal" id="myston-terminal" aria-live="off" data-myston-terminal></p>
 </div>
 
 <script>
@@ -20,36 +27,64 @@
 
 <style>
   .myston {
-    position: fixed;
-    z-index: 2;
-    top: 50%;
-    right: max(2rem, calc((100vw - 48rem) / 2 - 16rem));
+    position: relative;
     display: grid;
-    justify-items: center;
-    gap: 0.75rem;
-    width: 15rem;
-    transform: translateY(-50%);
-    opacity: 1;
-    transition: opacity 600ms ease;
-    pointer-events: none;
+    width: min(10rem, 100%);
+    justify-items: start;
+    gap: 0.8rem;
+    margin: 0;
+    transition: opacity 400ms ease;
   }
 
   .myston[hidden] {
     display: none;
   }
 
-  .myston.is-quiet {
-    opacity: 0;
-  }
-
-  .myston.is-quiet .myston-body {
-    pointer-events: none;
-  }
-
   .myston-character {
     position: relative;
-    width: 8.5rem;
-    height: 8.5rem;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+
+  .myston-character::before,
+  .myston-character::after {
+    position: absolute;
+    top: 54%;
+    width: 7%;
+    height: 23%;
+    border: 1px solid #cdc1a8;
+    border-radius: 40%;
+    background: #e6dbc5;
+    content: "";
+  }
+
+  .myston-character::before {
+    left: -3%;
+  }
+
+  .myston-character::after {
+    right: -3%;
+  }
+
+  .myston-antenna {
+    position: absolute;
+    top: -11%;
+    left: 50%;
+    width: 1px;
+    height: 11%;
+    background: #cdc1a8;
+  }
+
+  .myston-antenna::after {
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    content: "";
+    transform: translateX(-50%);
   }
 
   .myston-body {
@@ -59,72 +94,112 @@
     width: 100%;
     height: 100%;
     padding: 0;
-    border: 2px solid var(--color-text);
-    border-radius: 2rem;
-    background: transparent;
-    color: var(--color-text);
-    transition:
-      background-color 220ms ease,
-      box-shadow 220ms ease;
-    pointer-events: auto;
+    overflow: hidden;
+    border: 1px solid #cdc1a8;
+    border-radius: 27%;
+    background: linear-gradient(155deg, #f5eddd 0%, #e8ddc6 72%, #ded2b8 100%);
+    box-shadow:
+      inset 0 -0.45rem 0.6rem rgb(141 124 92 / 18%),
+      0 0.8rem 1.5rem rgb(0 0 0 / 32%);
+    transition: transform 220ms var(--ease-out), box-shadow 220ms ease;
   }
 
   .myston-body:focus-visible {
     outline: 2px solid var(--color-text);
-    outline-offset: 6px;
+    outline-offset: 5px;
+  }
+
+  .myston-cap {
+    position: absolute;
+    top: 0;
+    left: 19%;
+    width: 62%;
+    height: 12%;
+    border-radius: 0 0 45% 45%;
+    background: #a9c8b2;
+  }
+
+  .myston-cap::after {
+    position: absolute;
+    top: 18%;
+    left: 22%;
+    width: 26%;
+    height: 22%;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 35%);
+    content: "";
+  }
+
+  .myston-face {
+    position: absolute;
+    top: 25%;
+    left: 11%;
+    display: flex;
+    width: 78%;
+    height: 44%;
+    align-items: center;
+    justify-content: center;
+    gap: 19%;
+    border-radius: 44% / 48%;
+    background: #1b1b18;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 4%);
   }
 
   .myston-eye {
-    position: absolute;
-    top: 3.1rem;
-    width: 0.8rem;
-    height: 0.8rem;
+    width: 10%;
+    height: 15%;
     border-radius: 50%;
-    background: var(--color-text);
-    transition:
-      transform 260ms cubic-bezier(0.2, 0.75, 0.25, 1),
-      background-color 220ms ease;
+    background: #f3efe4;
+    transition: transform 260ms cubic-bezier(0.2, 0.75, 0.25, 1), background-color 220ms ease;
   }
 
-  .myston-eye--left {
-    left: 2.45rem;
+  .myston-cheek {
+    position: absolute;
+    top: 74%;
+    width: 8%;
+    height: 5%;
+    border-radius: 50%;
+    background: #e5a49c;
+    opacity: 0.8;
   }
 
-  .myston-eye--right {
-    right: 2.45rem;
+  .myston-cheek--left {
+    left: 15%;
+  }
+
+  .myston-cheek--right {
+    right: 15%;
   }
 
   .myston-terminal {
     width: 100%;
     min-height: 1.2em;
-    overflow: hidden;
     color: var(--color-muted);
-    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-    font-size: 0.75rem;
-    line-height: 1.2;
-    text-align: center;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+    text-align: left;
   }
 
   .myston-ripple {
     position: absolute;
     bottom: -0.45rem;
     left: 50%;
-    width: 4.5rem;
-    height: 0.7rem;
+    width: 54%;
+    height: 0.55rem;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--color-text) 20%, transparent);
+    background: color-mix(in srgb, var(--color-text) 18%, transparent);
     opacity: 0;
     transform: translateX(-50%) scaleX(0.35);
     pointer-events: none;
   }
 
   .myston.is-active .myston-body {
-    background: var(--color-text);
+    transform: translateY(-2px);
     box-shadow:
-      0 0.65rem 1.2rem rgb(0 0 0 / 18%),
-      0 0.15rem 0 var(--color-muted);
+      inset 0 -0.45rem 0.6rem rgb(141 124 92 / 18%),
+      0 1rem 1.8rem rgb(0 0 0 / 40%);
   }
 
   .myston.is-active .myston-eye {
@@ -149,8 +224,8 @@
 
   @keyframes myston-bounce {
     0%, 100% { transform: translateY(0); }
-    32% { transform: translateY(-1.8rem); }
-    55% { transform: translateY(-2rem); }
+    32% { transform: translateY(-1.4rem); }
+    55% { transform: translateY(-1.6rem); }
     78% { transform: translateY(0); }
   }
 
@@ -168,41 +243,25 @@
   }
 
   @keyframes myston-ripple {
-    0% {
-      opacity: 0.5;
-      transform: translateX(-50%) scaleX(0.35);
-    }
-    100% {
-      opacity: 0;
-      transform: translateX(-50%) scaleX(1.6);
+    0% { opacity: 0.5; transform: translateX(-50%) scaleX(0.35); }
+    100% { opacity: 0; transform: translateX(-50%) scaleX(1.8); }
+  }
+
+  @media (min-width: 760px) and (max-width: 1023px) {
+    .myston {
+      width: min(7rem, 100%);
     }
   }
 
-  /* Laptop (1200-1679px): keep the pet robot visible but scale it to fit the
-     narrower right gutter so it never overlaps the content column. */
-  @media (min-width: 1200px) and (max-width: 1679px) {
+  @media (max-width: 759px) {
     .myston {
-      right: 1.5rem;
-      width: 12rem;
-    }
-
-    .myston-character {
-      width: 6.5rem;
-      height: 6.5rem;
-    }
-  }
-
-  /* Tablet + mobile launcher: small floating robot, bottom-right. */
-  @media (max-width: 1199px) {
-    .myston {
-      top: auto;
+      position: fixed;
+      z-index: 40;
       right: 1rem;
       bottom: 1rem;
-      left: auto;
-      width: 4.5rem;
-      transform: none;
-      gap: 0.4rem;
+      width: 3.25rem;
       justify-items: center;
+      gap: 0;
     }
 
     .myston-character {
@@ -210,82 +269,48 @@
       height: 3rem;
     }
 
-    .myston-eye {
-      top: 1.1rem;
-      width: 0.35rem;
-      height: 0.35rem;
-    }
-
-    .myston-eye--left {
-      left: 0.85rem;
-    }
-
-    .myston-eye--right {
-      right: 0.85rem;
-    }
-
-    .myston-ripple {
-      width: 2rem;
-      height: 0.35rem;
-      bottom: -0.2rem;
-    }
-
     .myston-terminal {
       position: absolute;
-      bottom: calc(100% + 0.5rem);
       right: 0;
+      bottom: calc(100% + 0.65rem);
       width: max-content;
-      max-width: calc(100vw - 2rem);
+      max-width: min(17rem, calc(100vw - 2rem));
       min-height: 0;
-      padding: 0.4rem 0.6rem;
-      border-radius: 0.5rem;
-      background: color-mix(in srgb, var(--color-background) 88%, transparent);
-      border: 1px solid color-mix(in srgb, var(--color-muted) 45%, transparent);
-      white-space: normal;
-      text-align: right;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--color-rule);
+      background: var(--color-surface);
+      color: var(--color-text);
       opacity: 0;
-      pointer-events: none;
-      transition: opacity 160ms ease;
+      visibility: hidden;
+      transform: translateY(0.25rem);
+      transition: opacity 160ms ease, transform 180ms var(--ease-out), visibility 160ms;
     }
 
     .myston.is-open .myston-terminal {
       opacity: 1;
-      pointer-events: auto;
+      transform: translateY(0);
+      visibility: visible;
     }
   }
 
-  /* Mobile: even smaller. */
   @media (max-width: 639px) {
     .myston {
-      right: 0.75rem;
-      bottom: 0.75rem;
-      width: 3.5rem;
+      right: 0.8rem;
+      bottom: 0.8rem;
+      width: 2.75rem;
     }
 
     .myston-character {
       width: 2.5rem;
       height: 2.5rem;
     }
-
-    .myston-eye {
-      top: 0.9rem;
-      width: 0.3rem;
-      height: 0.3rem;
-    }
-
-    .myston-eye--left {
-      left: 0.7rem;
-    }
-
-    .myston-eye--right {
-      right: 0.7rem;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .myston,
     .myston-body,
-    .myston-eye {
+    .myston-eye,
+    .myston-terminal {
       transition: none;
     }
 

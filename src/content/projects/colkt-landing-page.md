@@ -15,6 +15,8 @@ stack:
 featured: true
 artifact:
   src: "/images/projects/colkt-landing-page.webp"
+  width: 1357
+  height: 680
   alt: "Dark-themed landing page for Colkt Crates with a lime accent colour, showing the hero section and a preview of the media library interface."
 problem: "I wanted to introduce Colkt before the application was built, but first I needed a way to communicate the idea clearly. The challenge was turning a product concept into a landing page that could explain its purpose, make its planned features tangible, and give people a reason to be interested without promising something that wasn't ready yet."
 approach: "I approached the landing page as the first expression of Colkt's identity. I built a responsive page with a hero, an about section, an interactive feature presentation using product interface mockups, a section on trust and product values, project progress and resources, and a waitlist form. The visual direction is dark-first, using lime as the primary colour, coral as the secondary and mint as an accent. I paired Bricolage Grotesque for the brand with DM Sans for the interface and body text. The page is built with plain HTML, CSS and JavaScript, with attention to responsive layouts, navigation and scroll-driven feature transitions."
