@@ -164,13 +164,13 @@ if (myston && button && eyes && terminal && ripple) {
     button.setAttribute("aria-expanded", "false");
   }
 
-  button.addEventListener("pointerenter", () => {
+  myston.addEventListener("pointerenter", () => {
     isPointerOver = true;
     if (!inlineMode.matches) return;
     void playSequence();
   });
 
-  button.addEventListener("pointerleave", () => {
+  myston.addEventListener("pointerleave", () => {
     isPointerOver = false;
     if (!inlineMode.matches || isFocused) return;
     cancelSequence();
