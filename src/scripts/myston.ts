@@ -1,4 +1,4 @@
-const desktop = window.matchMedia("(min-width: 1024px)");
+const inlineMode = window.matchMedia("(min-width: 760px)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const myston = document.querySelector<HTMLElement>("[data-myston]");
 const button = myston?.querySelector<HTMLButtonElement>("[data-myston-button]");
@@ -22,8 +22,7 @@ if (myston && button && eyes && terminal && ripple) {
   ];
 
   let sessionId = 0;
-  let isIntroducing = false;
-  let hasIntroduced = false;
+  let isSpeaking = false;
   let isPointerOver = false;
   let isFocused = false;
   let launcherIndex = 0;
@@ -76,13 +75,29 @@ if (myston && button && eyes && terminal && ripple) {
     myston.classList.remove("is-rippling");
   };
 
-  const playIntro = async () => {
-    if (isIntroducing || !desktop.matches) return;
+  const hideTerminal = () => {
+    myston.classList.remove("is-active");
+    const currentSession = sessionId;
+    window.setTimeout(() => {
+      if (currentSession === sessionId) terminal.textContent = "";
+    }, 220);
+  };
 
-    isIntroducing = true;
-    hasIntroduced = true;
+  const cancelSequence = () => {
+    sessionId += 1;
+    activeWaitCancel?.();
+    isSpeaking = false;
+    myston.classList.remove("is-bouncing", "is-rippling");
+    hideTerminal();
+  };
+
+  const playSequence = async () => {
+    if (!inlineMode.matches || isSpeaking) return;
+
+    isSpeaking = true;
     const currentSession = ++sessionId;
     myston.classList.add("is-active");
+    terminal.textContent = "";
 
     for (const message of desktopMessages) {
       if (currentSession !== sessionId) return;
@@ -90,22 +105,17 @@ if (myston && button && eyes && terminal && ripple) {
       if (currentSession !== sessionId) return;
       await writeMessage(message, currentSession);
       if (currentSession !== sessionId) return;
-      await wait(520);
+      await wait(560);
       if (currentSession !== sessionId) return;
     }
 
-    isIntroducing = false;
+    isSpeaking = false;
     myston.classList.remove("is-bouncing", "is-rippling");
-    terminal.textContent = desktopMessages[desktopMessages.length - 1] ?? "";
-    if (!isPointerOver && !isFocused) myston.classList.remove("is-active");
-  };
 
-  const cancelIntro = () => {
-    sessionId += 1;
-    activeWaitCancel?.();
-    isIntroducing = false;
-    myston.classList.remove("is-bouncing", "is-rippling", "is-active");
-    terminal.textContent = "";
+    if (currentSession !== sessionId) return;
+    await wait(900);
+    if (currentSession !== sessionId) return;
+    hideTerminal();
   };
 
   const closeLauncher = () => {
@@ -140,41 +150,48 @@ if (myston && button && eyes && terminal && ripple) {
   };
 
   button.addEventListener("click", () => {
-    if (desktop.matches) {
-      if (!isIntroducing) void playIntro();
+    if (inlineMode.matches) {
+      void playSequence();
       return;
     }
     toggleLauncher();
   });
 
+  if (inlineMode.matches) {
+    terminal.setAttribute("aria-live", "off");
+  } else {
+    terminal.setAttribute("aria-live", "polite");
+    button.setAttribute("aria-expanded", "false");
+  }
+
   button.addEventListener("pointerenter", () => {
     isPointerOver = true;
-    if (!desktop.matches) return;
-    myston.classList.add("is-active");
-    if (!hasIntroduced) void playIntro();
+    if (!inlineMode.matches) return;
+    void playSequence();
   });
 
   button.addEventListener("pointerleave", () => {
     isPointerOver = false;
-    if (!isFocused && !isIntroducing) myston.classList.remove("is-active");
+    if (!inlineMode.matches || isFocused) return;
+    cancelSequence();
   });
 
   button.addEventListener("focus", () => {
     isFocused = true;
-    if (!desktop.matches) return;
-    myston.classList.add("is-active");
-    if (!hasIntroduced) void playIntro();
+    if (!inlineMode.matches) return;
+    void playSequence();
   });
 
   button.addEventListener("blur", () => {
     isFocused = false;
-    if (!isPointerOver && !isIntroducing) myston.classList.remove("is-active");
+    if (!inlineMode.matches || isPointerOver) return;
+    cancelSequence();
   });
 
   window.addEventListener(
     "pointermove",
     (event) => {
-      if (!desktop.matches || reducedMotion.matches) return;
+      if (!inlineMode.matches || reducedMotion.matches) return;
       trackEyes(event);
     },
     { passive: true },
@@ -191,27 +208,14 @@ if (myston && button && eyes && terminal && ripple) {
     }
   });
 
-  desktop.addEventListener("change", () => {
+  inlineMode.addEventListener("change", () => {
     closeLauncher();
-    cancelIntro();
+    cancelSequence();
     myston.hidden = false;
-    terminal.setAttribute("aria-live", desktop.matches ? "off" : "polite");
+    terminal.setAttribute("aria-live", inlineMode.matches ? "off" : "polite");
     button.removeAttribute("aria-expanded");
-
-    if (desktop.matches && !hasIntroduced) {
-      window.setTimeout(() => {
-        if (desktop.matches && !hasIntroduced) void playIntro();
-      }, 500);
-    }
+    if (!inlineMode.matches) button.setAttribute("aria-expanded", "false");
   });
 
   myston.hidden = false;
-  terminal.setAttribute("aria-live", desktop.matches ? "off" : "polite");
-  if (!desktop.matches) button.setAttribute("aria-expanded", "false");
-
-  if (desktop.matches) {
-    window.setTimeout(() => {
-      if (desktop.matches && !hasIntroduced) void playIntro();
-    }, 1000);
-  }
 }

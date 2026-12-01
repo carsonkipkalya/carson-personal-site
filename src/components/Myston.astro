@@ -173,13 +173,30 @@
 
   .myston-terminal {
     width: 100%;
-    min-height: 1.2em;
+    min-height: 2.2em;
     color: var(--color-muted);
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     letter-spacing: 0.02em;
     line-height: 1.35;
     text-align: left;
+    opacity: 0;
+    transform: translateY(0.2rem);
+    visibility: hidden;
+    transition:
+      opacity 180ms ease,
+      transform 200ms var(--ease-out),
+      visibility 0s linear 200ms;
+  }
+
+  .myston.is-active .myston-terminal {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    transition:
+      opacity 180ms ease,
+      transform 200ms var(--ease-out),
+      visibility 0s;
   }
 
   .myston-ripple {
@@ -250,6 +267,10 @@
   @media (min-width: 760px) and (max-width: 1023px) {
     .myston {
       width: min(7rem, 100%);
+    }
+
+    .myston-terminal {
+      min-height: 2.8em;
     }
   }
 
