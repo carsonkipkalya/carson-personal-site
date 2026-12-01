@@ -36,8 +36,9 @@ square images with caption bars, arrows instead of icons. No rounded cards,
 no pill buttons, no gradient meshes.
 
 **Layout.** A 12-column editorial grid with a narrow metadata rail and a wide
-main field. Work plates alternate 6/6, 7/5, 5/7. Writing breaks the dark field
-with a single paper insert. Contact is mostly one oversized email address.
+main field. Every work plate holds the metadata rail on the left and the
+specimen plate on the right. Writing breaks the dark field with a single paper
+insert. Contact is mostly one oversized email address.
 
 **Voice example.** "Two websites and a concept, at different stages. Open one
 to see the problem, the approach, and what I took from it."

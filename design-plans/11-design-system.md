@@ -54,9 +54,9 @@ heading. No faux bold on Instrument Serif.
   - `760–1023`: full-width hero; Currently becomes three columns; plates stack
     with a full-width kicker and image; the website offer splits into text and
     list columns.
-  - `≥1024`: 12-column grid; hero splits 8/4 with Myston inline; work plates
-    alternate right / left / right with 5/6, 5/6 and 4/7 splits; About becomes
-    a 7/4 split.
+  - `≥1024`: 12-column grid; hero splits 8/4 with Myston inline; every work
+    plate keeps the metadata rail left and the artifact right on a 5/6 split;
+    About becomes a 7/4 split.
   - `≥1248`: shell stops growing; margins absorb the space.
 
 ## 4. Components
@@ -69,9 +69,10 @@ Mobile: wordmark + icon toggle; nav drops as a full-width ink panel.
 right column. A hairline sits above the section.
 
 **Work plate.** A button spanning the grid: meta block (index, title, summary,
-tags, "Open project") and artifact with a caption bar (`Fig. 01 / Title`).
-Alternating sides on desktop. No card borders or shadows; only the image frame
-and section rules.
+tags, "Open project") on the left and the artifact with a caption bar
+(`Fig. 01 / Title`) on the right. The split stays consistent across projects;
+only the artifact content changes. No card borders or shadows; only the image
+frame and section rules.
 
 **Writing band.** Paper background, ink text, vermilion accent. One large
 entry with type label and "Read piece". The dialog opens as paper, not ink.
@@ -83,10 +84,11 @@ Ink surface for projects, paper for writing. 1px border, no rounded corners
 **Links.** Underlined with `--rule`; hover/focus switches to vermilion and
 moves the arrow 3px. Buttons are rectangular, mono uppercase, 1px border.
 
-**Myston.** Desktop and laptop (≥1024px): inline in the hero's right column,
-10rem cream robot with a dark face, mint cap, pink cheeks, eye tracking, short
-typed lines. Tablet (760–1023px): inline at 7rem under the hero. Mobile
-(<760px): fixed 3rem launcher bottom-right, max five messages, dismiss on
+**Myston.** Desktop and tablet (≥760px): inline in the hero, 10rem on desktop
+and 7rem on tablet. The speech line stays hidden until the robot is hovered,
+focused, or clicked; it then cycles through four short lines with the bounce
+animation and hides after the last. Clicking again repeats the cycle. Mobile
+(<760px): fixed 3rem launcher bottom-right, five messages on tap, dismiss on
 outside click or Escape. Decorative but labelled; no AI chat.
 
 **Footer.** Serif name, mono colophon (typefaces, Astro, year), back-to-top.

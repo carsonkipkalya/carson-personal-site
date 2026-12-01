@@ -56,20 +56,25 @@ email at the end.
   a short honest lede, two text links, and a metadata rail with Myston and a
   grounded "Currently" list. The availability note was removed from the hero
   because the header already carries it.
-- **Work** — three numbered plates as a single button each. Desktop alternates
-  right / left / right with 5/6, 5/6, and 4/7 splits; tablet and mobile stack
-  the plate with a full-width kicker so the artifact keeps its scale. Each
-  plate opens the existing project dialog (problem, approach, lesson, stack).
+- **Work** — three numbered plates as a single button each. Every plate keeps
+  the metadata rail on the left and the artifact on the right at desktop
+  (5/6 split); tablet and mobile stack the plate with a full-width kicker so
+  the artifact keeps its scale. Each plate opens the existing project dialog
+  (problem, approach, lesson, stack).
 - **About** — the statement is now "I'm interested in how things work." The
   website offer lives inline as "Working together", not as a Services
-  section. On tablet it splits into text and list columns; on desktop it
-  becomes the right-hand rail.
+  section, and lists landing-page builds, content structure, full websites,
+  and business automation and integrations. On tablet it splits into text and
+  list columns; on desktop it becomes the right-hand rail.
 - **Writing** — one paper band with the poem, opening the paper-toned dialog.
   Expansion behaviour and focus restoration are unchanged.
 - **Contact** — oversized email, Elsewhere links, and one availability note.
-- **Myston** — inline at 10rem on desktop, 7rem on tablet, and a 3rem fixed
-  tap-launcher below 760px. Five messages maximum; no chat. Eye tracking,
-  squash/bounce, and typing are disabled under reduced motion.
+- **Myston** — inline at 10rem on desktop and 7rem on tablet. Its speech line
+  is hidden by default and appears only on hover, focus, or click; it cycles
+  through four messages with the bounce animation, then disappears. Clicking
+  again repeats the cycle. Below 760px it becomes a 3rem fixed tap-launcher
+  with five one-at-a-time messages; no chat. Eye tracking, squash/bounce, and
+  typing are disabled under reduced motion.
 - **Footer** — serif name, colophon, back-to-top, and extra bottom space for
   the mobile launcher.
 - **Assets** — Solen converted from a 1.2 MB PNG to a 34 KB WebP; the two
@@ -85,8 +90,8 @@ breakpoint-specific compositions rather than scaled-down desktop:
   email, launcher clear of the footer.
 - 768: full-width two-line hero, inline 7rem Myston, three-column Currently
   list, full-width plate kicker, two-column website offer.
-- 1024: 8/4 hero with inline Myston, 12-column plates alternating sides,
-  7/4 About.
+- 1024: 8/4 hero with inline Myston, three plates sharing the metadata-left /
+  artifact-right split, 7/4 About.
 - 1440/1920: capped 78rem shell, larger display type, margins absorbing the
   extra width.
 
