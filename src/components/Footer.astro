@@ -1,3 +1,8 @@
+---
+const isHome = Astro.url.pathname === "/";
+const topHref = isHome ? "#top" : "/#top";
+---
+
 <footer class="site-footer">
   <div class="shell footer-grid">
     <div class="footer-brand">
@@ -12,7 +17,7 @@
 
     <div class="footer-col footer-col--end">
       <p class="micro">Index</p>
-      <a class="footer-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      <a class="footer-top" href={topHref}>Back to top <span aria-hidden="true">↑</span></a>
       <p class="footer-copy">© {new Date().getFullYear()} Carson Kipkalya</p>
     </div>
   </div>

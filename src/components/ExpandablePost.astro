@@ -7,9 +7,10 @@ interface Props {
   publishedOn?: string;
   publishedDate?: string;
   externalUrl?: string;
+  detailHref?: string;
 }
 
-const { id, title, description, contentType, publishedOn, publishedDate, externalUrl } = Astro.props;
+const { id, title, description, contentType, publishedOn, publishedDate, externalUrl, detailHref } = Astro.props;
 const dialogId = `${id}-writing-dialog`;
 const titleId = `${id}-writing-title`;
 ---
@@ -57,7 +58,7 @@ const titleId = `${id}-writing-title`;
         <slot />
       </div>
 
-      {(publishedOn || publishedDate || externalUrl) && (
+      {(publishedOn || publishedDate || externalUrl || detailHref) && (
         <div class="writing-publication">
           {publishedOn && (
             <p>
@@ -67,6 +68,7 @@ const titleId = `${id}-writing-title`;
           )}
           {publishedDate && <time datetime={publishedDate}>{publishedDate}</time>}
           {externalUrl && !publishedOn && <a class="inline-link" href={externalUrl}>Read original</a>}
+          {detailHref && <a class="inline-link" href={detailHref}>Open full page</a>}
         </div>
       )}
     </div>

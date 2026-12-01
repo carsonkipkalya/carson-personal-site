@@ -8,6 +8,12 @@ import Myston from "../components/Myston.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import { socials } from "../data/socials";
+import { profilePageGraph } from "../lib/seo";
+
+const pageTitle = "Carson Kipkalya — Software, websites, and experiments";
+const pageDescription =
+  "Carson Kipkalya is a computer science student in Nairobi, Kenya, building software, websites, and experiments. Explore selected work, writing, and contact.";
+const jsonLd = profilePageGraph({ title: pageTitle, description: pageDescription });
 
 const projects = await getCollection("projects");
 const featuredProjects = projects.filter((project) => project.data.featured);
@@ -20,7 +26,13 @@ const renderedWriting = await Promise.all(
 );
 ---
 
-<BaseLayout>
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/"
+  type="website"
+  jsonLd={jsonLd}
+>
   <section id="top" class="hero" aria-labelledby="hero-title">
     <div class="shell">
       <div class="hero-meta">
@@ -87,6 +99,7 @@ const renderedWriting = await Promise.all(
             problem={project.data.problem}
             approach={project.data.approach}
             outcome={project.data.outcome}
+            detailHref={`/projects/${project.id}/`}
             links={project.data.links}
           />
         ))}
@@ -159,6 +172,7 @@ const renderedWriting = await Promise.all(
             publishedOn={entry.data.publishedOn}
             publishedDate={entry.data.publishedDate}
             externalUrl={entry.data.externalUrl}
+            detailHref={`/writing/${entry.id}/`}
           >
             <Content />
           </ExpandablePost>
@@ -194,7 +208,7 @@ const renderedWriting = await Promise.all(
           <ul class="social-links">
             {socials.map((social) => (
               <li>
-                <a href={social.href} target="_blank" rel="noopener noreferrer">
+                <a href={social.href} target="_blank" rel="me noopener noreferrer">
                   <span class="social-name">{social.name}</span>
                   <span class="social-description">{social.description}</span>
                   <span class="social-arrow" aria-hidden="true">↗</span>

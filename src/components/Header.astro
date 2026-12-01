@@ -1,3 +1,8 @@
+---
+const isHome = Astro.url.pathname === "/";
+const sectionHref = (id: string) => (isHome ? `#${id}` : `/#${id}`);
+---
+
 <header class="site-header" data-header>
   <div class="shell header-inner">
     <a href="/" class="wordmark">
@@ -7,10 +12,10 @@
 
     <nav id="site-navigation" aria-label="Main navigation">
       <ul class="nav-list">
-        <li><a href="#work"><span aria-hidden="true">01</span>Work</a></li>
-        <li><a href="#about"><span aria-hidden="true">02</span>About</a></li>
-        <li><a href="#writing"><span aria-hidden="true">03</span>Writing</a></li>
-        <li><a href="#contact"><span aria-hidden="true">04</span>Contact</a></li>
+        <li><a href={sectionHref("work")}><span aria-hidden="true">01</span>Work</a></li>
+        <li><a href={sectionHref("about")}><span aria-hidden="true">02</span>About</a></li>
+        <li><a href={sectionHref("writing")}><span aria-hidden="true">03</span>Writing</a></li>
+        <li><a href={sectionHref("contact")}><span aria-hidden="true">04</span>Contact</a></li>
       </ul>
     </nav>
 

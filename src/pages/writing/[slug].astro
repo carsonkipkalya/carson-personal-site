@@ -1,0 +1,150 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { detailPageGraph } from "../../lib/seo";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("writing");
+
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props as { entry: CollectionEntry<"writing"> };
+const { Content } = await render(entry);
+const { title, description, type, publishedOn, publishedDate, externalUrl } = entry.data;
+
+const path = `/writing/${entry.id}/`;
+const pageTitle = `${title} — Carson Kipkalya`;
+const genre = type === "poem" ? "Poetry" : type;
+const metaDescription =
+  type === "poem"
+    ? `${title}, a poem by Carson Kipkalya. “It is climbing that gives it a price.”`
+    : `${description} Writing by Carson Kipkalya.`;
+const jsonLd = detailPageGraph({
+  path,
+  title,
+  pageTitle,
+  description: metaDescription,
+  contentType: "writing",
+  genre,
+  keywords: [genre, "Writing"],
+  sameAs: externalUrl ? [externalUrl] : undefined,
+  datePublished: publishedDate,
+});
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={metaDescription}
+  canonicalPath={path}
+  type="article"
+  jsonLd={jsonLd}
+>
+  <article class="writing-page paper">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/#writing">Writing</a></li>
+          <li aria-current="page">{title}</li>
+        </ol>
+      </nav>
+
+      <header class="writing-head">
+        <p class="micro"><span class="index">Read</span> / {type}</p>
+        <h1>{title}</h1>
+        <p class="writing-summary">{description}</p>
+
+        {(publishedOn || publishedDate || externalUrl) && (
+          <div class="writing-meta">
+            {publishedOn && (
+              <p>
+                Originally published on{" "}
+                {externalUrl ? <a class="inline-link" href={externalUrl}>{publishedOn}</a> : publishedOn}
+              </p>
+            )}
+            {publishedDate && <time datetime={publishedDate}>{publishedDate}</time>}
+            {externalUrl && !publishedOn && <a class="inline-link" href={externalUrl}>Read original</a>}
+          </div>
+        )}
+      </header>
+
+      <div class="writing-body prose">
+        <Content />
+      </div>
+
+      <footer class="writing-footer">
+        <a class="text-link" href="/#writing">
+          Back to writing
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path d="M3 13 13 3M5 3h8v8" />
+          </svg>
+        </a>
+      </footer>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .writing-page {
+    padding-block: clamp(2rem, 4vw, 3.5rem) var(--section-space);
+  }
+
+  .writing-head {
+    display: grid;
+    gap: 1.1rem;
+    max-width: 54rem;
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .writing-head h1 {
+    max-width: 14ch;
+    font-size: clamp(3.2rem, 7.5vw, 6.5rem);
+    line-height: 0.92;
+  }
+
+  .writing-summary {
+    max-width: 46ch;
+    color: var(--color-muted);
+    font-size: clamp(1.05rem, 0.4vw + 1rem, 1.25rem);
+  }
+
+  .writing-meta {
+    display: grid;
+    justify-items: start;
+    gap: 0.35rem;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .writing-meta p {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .writing-body {
+    max-width: 54ch;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 0.8vw + 1.1rem, 1.8rem);
+    line-height: 1.55;
+  }
+
+  .writing-body :global(p) {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .writing-footer {
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+  }
+</style>

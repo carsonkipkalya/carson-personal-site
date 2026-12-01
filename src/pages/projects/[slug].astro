@@ -1,0 +1,327 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { detailPageGraph } from "../../lib/seo";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props as { project: CollectionEntry<"projects"> };
+const { Content } = await render(project);
+const { title, summary, description, tags, stack, artifact, problem, approach, outcome, links } = project.data;
+
+const path = `/projects/${project.id}/`;
+const kind = title.toLowerCase().includes("landing page") ? "Landing page" : "Concept";
+const pageTitle = `${title} — Carson Kipkalya`;
+const metaDescription = `${summary} A project by Carson Kipkalya.`;
+const sameAs = [links?.live, links?.github].filter(
+  (link): link is string => typeof link === "string" && link.length > 0,
+);
+const jsonLd = detailPageGraph({
+  path,
+  title,
+  pageTitle,
+  description,
+  contentType: "project",
+  genre: "Web design",
+  keywords: [...tags, ...(stack ?? [])],
+  image: artifact?.src,
+  imageAlt: artifact?.alt,
+  sameAs,
+});
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={metaDescription}
+  canonicalPath={path}
+  type="article"
+  image={artifact?.src}
+  imageAlt={artifact?.alt}
+  jsonLd={jsonLd}
+>
+  <article class="project-page">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/#work">Selected work</a></li>
+          <li aria-current="page">{title}</li>
+        </ol>
+      </nav>
+
+      <header class="project-head">
+        <p class="micro"><span class="index">Project</span> / {kind}</p>
+        <h1>{title}</h1>
+        <p class="project-summary">{summary}</p>
+
+        {tags.length > 0 && (
+          <ul class="project-tags" aria-label="Project tags">
+            {tags.map((tag) => <li>{tag}</li>)}
+          </ul>
+        )}
+
+        {(links?.live || links?.github) && (
+          <ul class="project-actions" aria-label="Project links">
+            {links.live && (
+              <li>
+                <a class="project-action project-action--primary" href={links.live} target="_blank" rel="noopener noreferrer">
+                  <span>Live site</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                    <path d="M3 13 13 3M5 3h8v8" />
+                  </svg>
+                  <span class="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </li>
+            )}
+            {links?.github && (
+              <li>
+                <a class="project-action project-action--secondary" href={links.github} target="_blank" rel="noopener noreferrer">
+                  <span>GitHub repository</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                    <path d="M3 13 13 3M5 3h8v8" />
+                  </svg>
+                  <span class="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </li>
+            )}
+          </ul>
+        )}
+      </header>
+
+      {artifact && (
+        <figure class="project-figure">
+          <img
+            src={artifact.src}
+            alt={artifact.alt}
+            width={artifact.width}
+            height={artifact.height}
+            loading="eager"
+            decoding="async"
+          />
+          <figcaption>
+            <span>Fig. 01</span>
+            <span>{title}</span>
+          </figcaption>
+        </figure>
+      )}
+
+      <div class="project-body prose">
+        <Content />
+      </div>
+
+      <div class="project-notes">
+        <section class="project-note">
+          <h2>Problem explored</h2>
+          <p>{problem}</p>
+        </section>
+        <section class="project-note">
+          <h2>Approach</h2>
+          <p>{approach}</p>
+        </section>
+        <section class="project-note">
+          <h2>Outcome</h2>
+          <p>{outcome}</p>
+        </section>
+        {stack && stack.length > 0 && (
+          <section class="project-note">
+            <h2>Stack</h2>
+            <ul class="stack-list">
+              {stack.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        )}
+      </div>
+
+      <footer class="project-footer">
+        <a class="text-link" href="/#work">
+          Back to selected work
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path d="M3 13 13 3M5 3h8v8" />
+          </svg>
+        </a>
+      </footer>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .project-page {
+    padding-block: clamp(2rem, 4vw, 3.5rem) var(--section-space);
+  }
+
+  .project-head {
+    display: grid;
+    gap: 1.15rem;
+    max-width: 58rem;
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .project-head h1 {
+    max-width: 16ch;
+    font-size: clamp(3.2rem, 7.5vw, 6.5rem);
+    line-height: 0.92;
+  }
+
+  .project-summary {
+    max-width: 48ch;
+    color: var(--color-muted);
+    font-size: clamp(1.1rem, 0.5vw + 1rem, 1.35rem);
+  }
+
+  .project-tags,
+  .stack-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.75rem;
+    margin: 0;
+    padding: 0;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    list-style: none;
+    text-transform: uppercase;
+  }
+
+  .project-tags li:not(:last-child)::after {
+    margin-left: 0.75rem;
+    color: var(--color-accent);
+    content: "/";
+  }
+
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .project-action {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 0.95rem;
+    border: 1px solid transparent;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .project-action svg {
+    width: 0.85rem;
+    height: 0.85rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+    stroke-width: 1.5;
+  }
+
+  .project-action--primary {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-background);
+  }
+
+  .project-action--primary:hover {
+    border-color: var(--color-accent-hover);
+    background-color: var(--color-accent-hover);
+  }
+
+  .project-action--secondary {
+    border-color: var(--color-rule);
+    color: var(--color-text);
+  }
+
+  .project-action--secondary:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .project-figure {
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+  }
+
+  .project-figure img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-rule);
+    background: var(--color-surface);
+  }
+
+  .project-figure figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.55rem;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .project-figure figcaption span:first-child {
+    color: var(--color-accent);
+  }
+
+  .project-body {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    font-size: clamp(1.05rem, 0.3vw + 1rem, 1.2rem);
+  }
+
+  .project-body :global(p) {
+    line-height: 1.7;
+  }
+
+  .project-body :global(p + p) {
+    margin-top: 1.25rem;
+  }
+
+  .project-notes {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .project-note {
+    display: grid;
+    gap: 0.65rem;
+    max-width: 62ch;
+    padding-block: clamp(1.75rem, 3vw, 2.5rem);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .project-note h2 {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .project-note p {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .project-footer {
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+</style>

@@ -1,0 +1,82 @@
+---
+import {
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_ALT,
+  SITE_NAME,
+  SOCIAL_PROFILE_URLS,
+  absoluteUrl,
+  type JsonLdNode,
+} from "../lib/seo";
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+  type?: "website" | "article" | "profile";
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+  jsonLd?: JsonLdNode | JsonLdNode[];
+}
+
+const {
+  title = "Carson Kipkalya — Software, websites, and experiments",
+  description = "Carson Kipkalya is a computer science student in Nairobi, Kenya, building software, websites, and experiments. Explore selected work, writing, and contact.",
+  path = Astro.url.pathname,
+  type = "website",
+  image = DEFAULT_OG_IMAGE,
+  imageAlt = DEFAULT_OG_IMAGE_ALT,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const canonical = absoluteUrl(path);
+const imageUrl = absoluteUrl(image);
+const isDefaultImage = image === DEFAULT_OG_IMAGE;
+const robots = noindex
+  ? "noindex, nofollow"
+  : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+
+const jsonLdNodes = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const jsonLdGraph =
+  jsonLdNodes.length > 0
+    ? {
+        "@context": "https://schema.org",
+        "@graph": jsonLdNodes,
+      }
+    : null;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={SITE_NAME} />
+<meta name="robots" content={robots} />
+<link rel="canonical" href={canonical} />
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:alt" content={imageAlt} />
+{isDefaultImage && <meta property="og:image:width" content="1200" />}
+{isDefaultImage && <meta property="og:image:height" content="630" />}
+<meta property="og:locale" content="en_KE" />
+
+<!-- X / Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={imageAlt} />
+<meta name="twitter:creator" content="@carsonkipkalya" />
+<meta name="twitter:site" content="@carsonkipkalya" />
+
+<!-- Identity signals -->
+{SOCIAL_PROFILE_URLS.map((profile) => <link rel="me" href={profile} />)}
+
+{jsonLdGraph && (
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLdGraph)} />
+)}

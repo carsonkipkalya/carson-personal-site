@@ -1,0 +1,5 @@
+# Carson Kipkalya — https://carsonkipkalya.netlify.app
+User-agent: *
+Allow: /
+
+Sitemap: https://carsonkipkalya.netlify.app/sitemap-index.xml

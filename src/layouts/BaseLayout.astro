@@ -2,15 +2,29 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import SEO from "../components/SEO.astro";
+import type { JsonLdNode } from "../lib/seo";
 
 interface Props {
   title?: string;
   description?: string;
+  canonicalPath?: string;
+  type?: "website" | "article" | "profile";
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+  jsonLd?: JsonLdNode | JsonLdNode[];
 }
 
 const {
-  title = "Carson Kipkalya — Software, websites, and experiments",
-  description = "Carson Kipkalya builds software, client websites, and small experiments. Selected work, writing, and ways to get in touch.",
+  title,
+  description,
+  canonicalPath,
+  type,
+  image,
+  imageAlt,
+  noindex,
+  jsonLd,
 } = Astro.props;
 ---
 
@@ -19,16 +33,28 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
     <meta name="theme-color" content="#121310" />
-    <title>{title}</title>
+    <meta name="color-scheme" content="dark" />
+    <SEO
+      title={title}
+      description={description}
+      path={canonicalPath}
+      type={type}
+      image={image}
+      imageAlt={imageAlt}
+      noindex={noindex}
+      jsonLd={jsonLd}
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
